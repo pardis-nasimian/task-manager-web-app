@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDo List App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header & Theme Toggle -->
+        <header>
+            <button id="theme-toggle" class="btn-theme" aria-label="Toggle Theme">
+                <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+                </svg>
+                <svg id="sun-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m0 13.5V21M5.136 5.136l1.591 1.591M17.273 17.273l1.591 1.591M21 12h-2.25M5.25 12H3m14.273-7.136l-1.591 1.591M6.727 17.273l-1.591 1.591M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z" />
+                </svg>
+            </button>
+            <h1>Todo List</h1>
+        </header>
+
+        <!-- Progress Box -->
+        <section class="progress-box">
+            <div class="progress-details">
+                <h3 class="progress-title">Keep it up!</h3>
+                <div class="progress-bar-container">
+                    <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                </div>
+            </div>
+            <div class="progress-circle-counter">
+                <span id="fraction-text">0/0</span>
+            </div>
+        </section>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <!-- فیلد متنی اصلی -->
+            <input type="text" id="todo-input" placeholder="Write a task title..." autocomplete="off">
+            
+            <!-- دکمه Add مستقل شده جهت اصلاح چیدمان موبایل -->
+            <button id="add-btn">Add</button>
+            
+            <!-- گزینه‌های زمان و اولویت (تاریخ ابتدا قرار گرفته) -->
+            <div class="todo-options-group">
+                <input type="date" id="todo-duedate">
+                <input type="time" id="todo-time">
+                <select id="todo-priority">
+                    <option value="" disabled selected hidden>Priority</option>
+                    <option value="1">High</option>
+                    <option value="2">Medium</option>
+                    <option value="3">Low</option>
+                </select>
+            </div>
+            <!-- متن ارور در انتهای باکس ورودی -->
+            <p id="error-message" class="error-text"></p>
+        </section>
+
+        <!-- Tasks Title -->
+        <h2 class="list-title">Tasks</h2>
+
+        <!-- Search & Filter Section -->
+        <section class="search-section">
+            <div class="search-container-row">
+                <div class="search-wrapper">
+                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Search tasks..." autocomplete="off">
+                </div>
+                <select id="filter-priority" class="filter-dropdown">
+                    <option value="all">Priority: All</option>
+                    <option value="1">High</option>
+                    <option value="2">Medium</option>
+                    <option value="3">Low</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Main Lists Area -->
+        <main class="lists-wrapper">
+            <ul id="todo-list" class="task-list-group">
+                <!-- Incomplete tasks go here -->
+            </ul>
+
+            <div id="completed-section" class="hidden">
+                <h2 class="list-title sub-title">Completed</h2>
+                <ul id="completed-list" class="task-list-group">
+                    <!-- Completed tasks go here -->
+                </ul>
+            </div>
+        </main>
+
+        <!-- Footer Stats -->
+        <footer class="stats-section">
+            <span id="stats-text">Total: 0 | Completed: 0 | Pending: 0</span>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

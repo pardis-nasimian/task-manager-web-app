@@ -1,0 +1,305 @@
+:root {
+    --bg-body: #f5eedc;       
+    --bg-app: #ffffff;        
+    --bg-input: #ffffff;      
+    --text-input: #222222;    
+    --bg-item: #f9f9f9;       
+    --text-main: #222222;     
+    --text-muted: #777777;
+    --border-color: #dddddd;
+    --primary-color: #0a66c2; 
+    --danger-color: #e74c3c;  
+    --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    --border-app: #0a66c2;    
+}
+
+[data-theme="dark"] {
+    --bg-body: #121212;       
+    --bg-app: #1a1a1a;        
+    --bg-input: #2a2a2a;      
+    --text-input: #ffffff;    
+    --bg-item: rgba(255, 255, 255, 0.03);
+    --text-main: #ffffff;     
+    --text-muted: #aaaaaa;
+    --border-color: #444444;
+    --shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    --border-app: #0055ff;    
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-body);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+    transition: background-color 0.3s;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 800px;
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    padding: 2rem 2rem 1.2rem 2rem; 
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border: 3px solid var(--border-app);
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    width: 100%;
+    text-align: center; 
+}
+
+.btn-theme {
+    position: absolute;
+    left: 0.8rem; 
+    background-color: rgba(0, 0, 0, 0.04); 
+    border: none;
+    cursor: pointer;
+    z-index: 10;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--text-main);
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+[data-theme="dark"] .btn-theme { background-color: rgba(255, 255, 255, 0.06); }
+.btn-theme:hover { transform: scale(1.05); }
+.btn-theme svg { width: 22px; height: 22px; }
+.hidden { display: none !important; }
+
+/* Progress Box */
+.progress-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 2px solid var(--border-app);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.progress-details { flex: 1; padding-right: 1rem; }
+.progress-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; text-align: left; }
+.progress-bar-container { width: 100%; height: 10px; background-color: var(--border-color); border-radius: 10px; overflow: hidden; }
+.progress-bar-fill { height: 100%; width: 0%; background-color: var(--border-app); border-radius: 10px; transition: width 0.4s ease-in-out; }
+.progress-circle-counter { width: 60px; height: 60px; background-color: var(--border-app); color: #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; }
+
+/* ========================================================
+   INPUT SECTION - GRID SYSTEM FOR PERFECT CONTROL
+   ======================================================== */
+.input-section {
+    display: grid;
+    grid-template-columns: 1fr auto; 
+    gap: 0.75rem;
+}
+
+#todo-input {
+    grid-column: 1 / 2; 
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-input); 
+    color: var(--text-input); 
+    font-size: 1rem;
+    outline: none;
+}
+
+#add-btn {
+    grid-column: 2 / 3; 
+    padding: 0.75rem 1.5rem;
+    background-color: var(--border-app); 
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+.todo-options-group {
+    grid-column: 1 / 3; 
+    display: flex;
+    gap: 0.5rem;
+    direction: ltr;
+}
+
+.todo-options-group select,
+.todo-options-group input[type="date"],
+.todo-options-group input[type="time"] {
+    padding: 0.6rem 0.5rem;
+    border-radius: 8px; 
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-input);
+    color: var(--text-input);
+    font-size: 0.9rem;
+    outline: none;
+    height: 40px;
+    flex: 1;
+}
+
+/* سفید کردن آیکون‌های تقویم و ساعت در تم دارک */
+[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator,
+[data-theme="dark"] input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) brightness(100%);
+    cursor: pointer;
+}
+
+[data-theme="dark"] .todo-options-group input[type="date"],
+[data-theme="dark"] .todo-options-group input[type="time"] {
+    color-scheme: var(--bg-app);
+}
+
+.error-text {
+    grid-column: 1 / 3; 
+    color: var(--danger-color);
+    font-size: 0.85rem;
+    text-align: center;
+    height: 1.2rem;
+}
+
+/* Titles */
+.list-title { text-align: center; font-size: 1.5rem; margin-top: 1.2rem; margin-bottom: 0.75rem; }
+.sub-title { font-size: 1.5rem; margin-top: 1.5rem; }
+
+/* Search Area */
+.search-section { margin-bottom: 0.75rem; }
+.search-container-row { display: flex; gap: 0.5rem; align-items: center; }
+.search-wrapper { position: relative; flex: 2; display: flex; align-items: center; }
+.search-icon { position: absolute; left: 10px; width: 18px; height: 18px; color: var(--text-muted); }
+#search-input { width: 100%; padding: 0.6rem 1rem 0.6rem 2.2rem; border: 1px solid var(--border-color); border-radius: 8px; background-color: var(--bg-input); color: var(--text-input); font-size: 0.95rem; outline: none; }
+.filter-dropdown { flex: 1; padding: 0.6rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background-color: var(--bg-input); color: var(--text-input); font-size: 0.9rem; height: 40px; }
+
+/* Lists Area & Scrollbar */
+.lists-wrapper { max-height: 380px; overflow-y: auto; padding-right: 12px; }
+.lists-wrapper::-webkit-scrollbar { width: 6px; }
+.lists-wrapper::-webkit-scrollbar-track { background: transparent; }
+.lists-wrapper::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.1); border-radius: 10px; }
+.lists-wrapper::-webkit-scrollbar-thumb:hover { background: var(--border-app); }
+[data-theme="dark"] .lists-wrapper::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); }
+.task-list-group { list-style: none; min-height: 20px; }
+
+/* Task Cards & Checkbox Styles */
+.todo-item { display: flex; direction: rtl; align-items: center; gap: 0.75rem; border: 1px solid var(--border-color); padding: 1rem; border-radius: 8px; margin-bottom: 0.75rem; background-color: var(--bg-item); cursor: grab; transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s; }
+.todo-item:active { cursor: grabbing; }
+.todo-item.dragging { opacity: 0.4; transform: scale(0.98); }
+
+.todo-item input[type="checkbox"] { 
+    width: 20px; 
+    height: 20px; 
+    cursor: pointer; 
+    appearance: auto;
+    accent-color: #0a66c2;   
+}
+[data-theme="dark"] .todo-item input[type="checkbox"] {
+    accent-color: #0055ff;
+}
+
+.todo-text { font-size: 1.05rem; flex-grow: 1; text-align: right; user-select: none; }
+.edit-inline-input { flex-grow: 1; padding: 4px 8px; font-size: 1.05rem; border: 1px solid var(--border-app); border-radius: 4px; background-color: var(--bg-input); color: var(--text-input); outline: none; }
+
+/* Clocks & Expiration Alerts */
+.todo-date-display { font-size: 0.85rem; color: var(--text-muted); direction: ltr; display: flex; align-items: center; gap: 6px; }
+.pulse-clock { display: inline-block; background-color: rgba(10, 102, 194, 0.1); color: var(--border-app); padding: 2px 6px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; animation: clockPulse 2s infinite ease-in-out; }
+.pulse-clock.warning-alert { background-color: rgba(231, 76, 60, 0.15) !important; color: var(--danger-color) !important; animation: urgentPulse 1s infinite ease-in-out; }
+
+@keyframes clockPulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+@keyframes urgentPulse { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.4); } 50% { transform: scale(1.08); box-shadow: 0 0 8px 2px rgba(231, 76, 60, 0.2); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.4); } }
+
+.todo-actions { display: flex; gap: 0.5rem; }
+.action-text-btn { background: transparent; border: none; cursor: pointer; font-size: 0.9rem; font-weight: 500; }
+.delete-btn { color: var(--danger-color); }
+.edit-btn { color: #3498db; }
+.priority-high { border-right: 5px solid #e74c3c; }
+.priority-medium { border-right: 5px solid #f39c12; }
+.priority-low { border-right: 5px solid #2ecc71; }
+.todo-item.completed { opacity: 0.6; }
+.todo-item.completed .todo-text { text-decoration: line-through; }
+.stats-section { margin-top: 1.5rem; padding-top: 0.75rem; border-top: 1.5px solid var(--border-app); text-align: center; font-size: 0.95rem; color: var(--text-muted); }
+
+/* ========================================================
+   RESPONSIVE MOBILE - PERFECT VERTICAL ORDER & ALIGNMENT
+   ======================================================== */
+@media (max-width: 480px) {
+    .input-section {
+        display: grid;
+        grid-template-columns: 1fr; 
+        gap: 0.3rem;
+    }
+
+    #todo-input {
+        grid-column: 1 / 2;
+        grid-row: 1; 
+    }
+
+    #add-btn {
+        grid-column: 1 / 2;
+        grid-row: 4;
+        margin: 0.3rem 0rem;
+        width: 100%;
+    }
+
+    .todo-options-group {
+        grid-column: 1 / 2;
+        grid-row: 3; 
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .error-text {
+        grid-column: 1 / 2;
+        grid-row: 5; 
+    }
+
+    .search-container-row { 
+        flex-direction: column; 
+        align-items: stretch; 
+    }
+
+    .todo-item { 
+        flex-wrap: wrap; 
+        justify-content: flex-start;
+    }
+
+    .todo-text { 
+        width: 60%; 
+    }
+
+    .todo-actions {
+        margin-right: auto; 
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .todo-date-display { 
+        width: 100%; 
+        text-align: right; 
+        margin-top: 8px; 
+        order: 5; 
+    }
+}
